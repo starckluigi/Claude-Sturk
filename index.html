@@ -244,14 +244,16 @@ function renderPromoter(){
       <div class="drop" id="drop"><div id="dropTxt"><b>Toque para anexar</b><br><span style="font-size:13px">foto ou print do Pix (imagem ou PDF)</span></div></div>
       <input type="file" id="file" accept="image/*,application/pdf" hidden>
       <label>Email do comprador</label><input name="email" type="email" required placeholder="comprador@email.com">
-      <label>Escola ou faculdade</label><input name="inst" required placeholder="Ex.: Mackenzie">
+      <label>Quantidade de ingressos</label><input name="qtd" type="number" inputmode="numeric" min="1" max="500" step="1" value="1" required>
+      <label>Escola ou faculdade <span style="opacity:.7">(opcional)</span></label><input name="inst" placeholder="Ex.: Mackenzie">
       <label>Valor da venda</label><input name="valor" required inputmode="decimal" placeholder="R$ 0,00">
       <button class="btn" style="margin-top:24px" id="bEnv">Registrar venda</button>
     </form>`;
   else {
     const minhas = S.vendas.filter(v=>v.promoter_id===S.user.id);
     const total = minhas.reduce((a,v)=>a+Number(v.valor),0);
-    const G = calcGanhos(minhas.length, total);
+    const nIng = minhas.reduce((a,v)=>a+qtdOf(v),0);
+    const G = calcGanhos(nIng, total);
     const cada = Number(S.config.bonus_a_cada)||0;
     const pctMeta = cada ? (G.noCiclo/cada*100) : 0;
     body = `
@@ -259,7 +261,7 @@ function renderPromoter(){
       <div class="card stat hero"><div class="k">Você já ganhou</div><div class="v">${brl(G.ganho)}</div>
         <div style="font-size:13px;color:#e4dcff;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
       <div class="card stat"><div class="k">Total vendido</div><div class="v">${brl(total)}</div></div>
-      <div class="card stat"><div class="k">Ingressos</div><div class="v">${minhas.length}</div></div>
+      <div class="card stat"><div class="k">Ingressos</div><div class="v">${nIng}</div></div>
     </div>
     ${cada ? `<div class="card sec">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
@@ -272,7 +274,7 @@ function renderPromoter(){
     <div class="sec"><h2>Minhas vendas</h2>
       <div class="card list">${minhas.length? minhas.map(v=>`
         <div class="row"><div style="min-width:0"><div class="who">${esc(v.email_comprador)}</div>
-          <div class="meta">${esc(v.instituicao)} · ${dt(v.created_at)}</div>
+          <div class="meta">${metaVenda(v)}</div>
           <div class="acts"><button class="btn ghost" data-comp="${esc(v.comprovante_path)}">Ver comprovante</button></div></div>
           <div class="val">${brl(v.valor)}</div></div>`).join('') : '<div class="empty">Nenhuma venda ainda. Bora vender!</div>'}
       </div></div>`;
@@ -299,12 +301,14 @@ function bindNovaVenda(){
     const fd = Object.fromEntries(new FormData(e.target));
     const valor = parseValor(fd.valor);
     if (!(valor>0)) return toast('Valor inválido','bad');
+    const qtd = parseInt(fd.qtd,10);
+    if (!(qtd>=1 && qtd<=500)) return toast('Quantidade inválida','bad');
     const b=$('#bEnv'); b.disabled=true; b.textContent='Enviando...';
     const ext = (f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
     const path = `${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
     const up = await sb.storage.from('comprovantes').upload(path, f, { contentType: f.type || undefined });
     if (up.error){ b.disabled=false; b.textContent='Registrar venda'; return toast('Falha no envio do comprovante (use imagem ou PDF)','bad'); }
-    const ins = await sb.from('vendas').insert({ email_comprador:fd.email.trim(), instituicao:fd.inst.trim(), valor, comprovante_path:path });
+    const ins = await sb.from('vendas').insert({ email_comprador:fd.email.trim(), instituicao:(fd.inst||'').trim()||null, quantidade:qtd, valor, comprovante_path:path });
     b.disabled=false; b.textContent='Registrar venda';
     if (ins.error) return toast('Erro ao registrar a venda','bad');
     toast('Venda registrada! 🎉');
@@ -313,6 +317,8 @@ function bindNovaVenda(){
 }
 
 /* ---------- REGRAS DE GANHO ---------- */
+const qtdOf = v => Math.max(1, parseInt(v.quantidade,10)||1);
+const metaVenda = v => [qtdOf(v)+(qtdOf(v)===1?' ingresso':' ingressos'), v.instituicao?esc(v.instituicao):null, dt(v.created_at)].filter(Boolean).join(' · ');
 const fmtPct = n => String(Number(n)||0).replace('.',',') + '%';
 function calcGanhos(qtd, total){
   const pc = Number(S.config.comissao_percentual)||0;
@@ -332,9 +338,10 @@ function totais(){
   const hoje = new Date().toDateString();
   const totalHoje = S.vendas.filter(v=>new Date(v.created_at).toDateString()===hoje).reduce((a,v)=>a+Number(v.valor),0);
   const por = {};
-  S.vendas.forEach(v=>{ const k=v.promoter_id; por[k] ??= {nome:v.profiles?.nome||v.profiles?.email||'—', qtd:0, total:0}; por[k].qtd++; por[k].total+=Number(v.valor); });
+  S.vendas.forEach(v=>{ const k=v.promoter_id; por[k] ??= {nome:v.profiles?.nome||v.profiles?.email||'—', qtd:0, total:0}; por[k].qtd+=qtdOf(v); por[k].total+=Number(v.valor); });
   const ranking = Object.entries(por).map(([id,o])=>({id,...o})).sort((a,b)=>b.total-a.total);
-  return { total, totalHoje, ranking };
+  const ingressos = S.vendas.reduce((a,v)=>a+qtdOf(v),0);
+  return { total, totalHoje, ranking, ingressos };
 }
 function renderSocio(){
   if (!['resumo','vendas','festa','planilha'].includes(S.tab)) S.tab='resumo';
@@ -346,8 +353,8 @@ function renderSocio(){
     <div class="grid g4">
       <div class="card stat hero"><div class="k">Faturamento total Pix</div><div class="v">${brl(T.total)}</div></div>
       <div class="card stat"><div class="k">Hoje</div><div class="v">${brl(T.totalHoje)}</div></div>
-      <div class="card stat"><div class="k">Ingressos</div><div class="v">${S.vendas.length}</div></div>
-      <div class="card stat"><div class="k">Ticket médio</div><div class="v">${brl(S.vendas.length?T.total/S.vendas.length:0)}</div></div>
+      <div class="card stat"><div class="k">Ingressos</div><div class="v">${T.ingressos}</div></div>
+      <div class="card stat"><div class="k">Ticket médio</div><div class="v">${brl(T.ingressos?T.total/T.ingressos:0)}</div></div>
       <div class="card stat"><div class="k">A pagar promoters</div><div class="v">${brl(T.ranking.reduce((a,r)=>a+calcGanhos(r.qtd,r.total).ganho,0))}</div></div>
     </div>
     <div class="sec"><h2>Ranking de promoters</h2>
@@ -357,7 +364,7 @@ function renderSocio(){
         </tbody></table>`:'<div class="empty">Nenhuma venda registrada ainda.</div>'}
       </div></div>
     <div class="card sec"><h2 style="margin-bottom:4px">Regras de ganho dos promoters</h2>
-      <p class="muted" style="font-size:13px">Comissão sobre o valor vendido + bônus fixo a cada X ingressos. Cada venda registrada conta como 1 ingresso.</p>
+      <p class="muted" style="font-size:13px">Comissão sobre o valor vendido + bônus fixo a cada X ingressos. O bônus conta a quantidade de ingressos informada em cada venda.</p>
       <label>Comissão (%)</label><input id="pc" inputmode="decimal" value="${String(pc).replace('.',',')}">
       <div class="grid" style="margin-top:0">
         <div><label>Bônus (R$)</label><input id="bv" inputmode="decimal" value="${String(Number(S.config.bonus_valor)||0).replace('.',',')}"></div>
@@ -369,17 +376,17 @@ function renderSocio(){
   if (S.tab==='vendas'){
     title='Vendas e comprovantes';
     const proms = T.ranking;
-    let lista = S.vendas.filter(v=>(!filtro.promoter||v.promoter_id===filtro.promoter) && (!filtro.q || (v.email_comprador+' '+v.instituicao).toLowerCase().includes(filtro.q.toLowerCase())));
+    let lista = S.vendas.filter(v=>(!filtro.promoter||v.promoter_id===filtro.promoter) && (!filtro.q || (v.email_comprador+' '+(v.instituicao||'')).toLowerCase().includes(filtro.q.toLowerCase())));
     const soma = lista.reduce((a,v)=>a+Number(v.valor),0);
     body = `
     <div class="filters">
       <select id="fp"><option value="">Todos os promoters</option>${proms.map(p=>`<option value="${p.id}" ${filtro.promoter===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}</select>
       <input id="fq" placeholder="Buscar email ou escola" value="${esc(filtro.q)}">
     </div>
-    <p class="muted" style="font-size:13px;margin:6px 0 12px">${lista.length} vendas · ${brl(soma)}</p>
+    <p class="muted" style="font-size:13px;margin:6px 0 12px">${lista.length} vendas · ${lista.reduce((a,v)=>a+qtdOf(v),0)} ingressos · ${brl(soma)}</p>
     <div class="card list">${lista.length? lista.map(v=>`
       <div class="row"><div style="min-width:0"><div class="who">${esc(v.email_comprador)}</div>
-        <div class="meta"><span class="pill">${esc(v.profiles?.nome||v.profiles?.email||'—')}</span> ${esc(v.instituicao)} · ${dt(v.created_at)}</div>
+        <div class="meta"><span class="pill">${esc(v.profiles?.nome||v.profiles?.email||'—')}</span> ${metaVenda(v)}</div>
         <div class="acts"><button class="btn ghost" data-comp="${esc(v.comprovante_path)}">Ver comprovante</button>
         <button class="btn ghost danger" data-del="${v.id}" data-path="${esc(v.comprovante_path)}">Excluir</button></div></div>
         <div class="val">${brl(v.valor)}</div></div>`).join('') : '<div class="empty">Nenhuma venda encontrada.</div>'}
