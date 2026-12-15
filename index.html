@@ -360,6 +360,7 @@ function rankingEv(id){
 }
 
 /* ---------- ROTEADOR ---------- */
+const isAdmin = () => S.profile?.role==='admin';
 const papel = () => { const r=S.profile?.role; if (r==='admin') return S.modo==='promoter'?'promoter':'socio'; return r; };
 function render(){
   const r = route();
@@ -420,7 +421,7 @@ function renderHome(){
     <p class="sub">Escolha o ano para ver as festas.</p>
     <div class="years sec">${cards}</div>
     ${p==='socio'?`<div class="sec"><div class="sec-t">Gestão</div><div class="tiles">
-      <button class="tile wide" data-go="#/acessos"><span class="ic">${ICON.users}</span><span><span class="t">Promoters e acessos</span><span class="d" style="display:block">Liberar emails e regras de comissão</span></span><span class="arrow">${ICON.next}</span></button>
+      <button class="tile wide" data-go="#/acessos"><span class="ic">${ICON.users}</span><span><span class="t">${isAdmin()?'Promoters e acessos':'Regras dos promoters'}</span><span class="d" style="display:block">${isAdmin()?'Liberar emails e regras de comissão':'Comissão e bônus'}</span></span><span class="arrow">${ICON.next}</span></button>
     </div></div>`:''}
   </div>`;
   bindTopo();
@@ -680,13 +681,14 @@ function bindFesta(ev){
 
 /* ---------- SÓCIO: PROMOTERS E ACESSOS ---------- */
 function renderAcessos(){
-  if (S.autorizados===null){ loadAutorizados().then(render); app.innerHTML=`<div class="wrap">${topo('#/')}<div class="empty">Carregando...</div></div>`; return bindTopo(); }
+  const adm = isAdmin();
+  if (adm && S.autorizados===null){ loadAutorizados().then(render); app.innerHTML=`<div class="wrap">${topo('#/')}<div class="empty">Carregando...</div></div>`; return bindTopo(); }
   const c = S.config;
-  const lista = S.autorizados;
+  const lista = S.autorizados || [];
   const rot = r => r==='admin'?'Admin':r==='socio'?'Sócio':'Promoter';
   app.innerHTML = `<div class="wrap fade">${topo('#/')}
-    <div class="kicker">Gestão</div><div class="h1" style="margin-bottom:20px">Promoters e acessos</div>
-    <div class="card"><b style="font-size:16px">Liberar novo email</b>
+    <div class="kicker">Gestão</div><div class="h1" style="margin-bottom:20px">${adm?'Promoters e acessos':'Regras dos promoters'}</div>
+    ${adm?`<div class="card"><b style="font-size:16px">Liberar novo email</b>
       <p class="muted" style="font-size:13px;margin-top:4px">A pessoa cria a conta na tela inicial, com este mesmo email.</p>
       <label>Email</label><input id="aEmail" type="email" placeholder="nome@email.com">
       <label>Tipo de acesso</label><select id="aRole"><option value="promoter">Promoter</option><option value="socio">Sócio</option></select>
@@ -695,8 +697,8 @@ function renderAcessos(){
     <div class="sec"><div class="sec-t">Emails liberados (${lista.length})</div>
       <div class="card list">${lista.length?lista.map(a=>`<div class="row"><div style="min-width:0"><div class="who">${esc(a.email)}</div><div class="meta">${rot(a.role)}</div></div>
         ${a.role!=='admin'?`<button class="btn ghost danger" data-rm="${esc(a.email)}">Remover</button>`:''}</div>`).join(''):'<div class="empty">Nenhum email liberado.</div>'}</div>
-    </div>
-    <div class="card sec"><b style="font-size:16px">Regras de ganho dos promoters</b>
+    </div>`:''}
+    <div class="card ${adm?'sec':''}"><b style="font-size:16px">Regras de ganho dos promoters</b>
       <p class="muted" style="font-size:13px;margin-top:4px">Comissão sobre o valor vendido + bônus a cada X ingressos, contados em cada festa.</p>
       <label>Comissão (%)</label><input id="pc" inputmode="decimal" value="${String(Number(c.comissao_percentual)||0).replace('.',',')}">
       <div class="grid" style="margin-top:0">
@@ -706,7 +708,7 @@ function renderAcessos(){
       <button class="btn small" id="spc" style="margin-top:14px">Salvar regras</button>
     </div></div>`;
   bindTopo();
-  $('#aAdd').onclick = async ()=>{
+  if (adm) $('#aAdd').onclick = async ()=>{
     const email = $('#aEmail').value.trim().toLowerCase(); const role = $('#aRole').value;
     if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Email inválido','bad');
     const {error} = await sb.from('autorizados').insert({email, role});

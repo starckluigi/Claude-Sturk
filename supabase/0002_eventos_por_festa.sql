@@ -24,7 +24,9 @@ delete from public.vendas;
 alter table public.vendas add column evento_id uuid not null references public.eventos(id) on delete restrict;
 create index vendas_evento_idx on public.vendas (evento_id);
 
--- sócio gerencia os emails liberados pelo app
-create policy "socio ve autorizados" on public.autorizados for select to authenticated using (private.is_socio());
-create policy "socio libera email" on public.autorizados for insert to authenticated with check (private.is_socio() and role in ('promoter','socio'));
-create policy "socio remove email" on public.autorizados for delete to authenticated using (private.is_socio() and role <> 'admin');
+-- só o admin (dono da LTB) libera e remove emails
+create or replace function private.is_admin() returns boolean language sql stable security definer set search_path = public
+as $$ select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin'); $$;
+create policy "admin ve autorizados" on public.autorizados for select to authenticated using (private.is_admin());
+create policy "admin libera email" on public.autorizados for insert to authenticated with check (private.is_admin() and role in ('promoter','socio'));
+create policy "admin remove email" on public.autorizados for delete to authenticated using (private.is_admin() and role <> 'admin');
