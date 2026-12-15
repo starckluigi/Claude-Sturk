@@ -270,13 +270,18 @@ function renderAuth(acao, tipo){
     b.disabled = false;
     if (cad && r.error && /database error/i.test(r.error.message)) return toast('Este email não está liberado como '+tipoTxt+'. Fale com um sócio.','bad');
     if (r.error) return toast(traduzErro(r.error.message),'bad');
-    if (cad && !r.data.session) { toast('Conta criada! Confirme pelo link enviado ao seu email.'); go('#/entrar/'+tipo); }
+    if (cad && !r.data.session) {
+      // acesso liberado pelo admin já vale como confirmação: entra direto
+      const l = await sb.auth.signInWithPassword({ email:f.email.trim().toLowerCase(), password:f.senha });
+      if (l.error) return toast(traduzErro(l.error.message),'bad');
+      toast('Conta criada! Bem-vindo à LTB 🎉');
+    }
     else { try{localStorage.setItem('modo', tipo);}catch(e){} S.modo = tipo; }
   };
 }
 function traduzErro(m){
   if (/Invalid login/i.test(m)) return 'Email ou senha incorretos.';
-  if (/not confirmed/i.test(m)) return 'Confirme seu email antes de entrar.';
+  if (/not confirmed/i.test(m)) return 'Seu acesso ainda não foi ativado. Fale com o administrador.';
   if (/already registered/i.test(m)) return 'Este email já tem conta.';
   if (/rate limit/i.test(m)) return 'Muitas tentativas. Aguarde um pouco.';
   return m;

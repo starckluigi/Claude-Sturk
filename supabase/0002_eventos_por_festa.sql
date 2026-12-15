@@ -30,3 +30,26 @@ as $$ select exists (select 1 from public.profiles where id = auth.uid() and rol
 create policy "admin ve autorizados" on public.autorizados for select to authenticated using (private.is_admin());
 create policy "admin libera email" on public.autorizados for insert to authenticated with check (private.is_admin() and role in ('promoter','socio'));
 create policy "admin remove email" on public.autorizados for delete to authenticated using (private.is_admin() and role <> 'admin');
+
+-- sem verificação por email: quem está na lista de autorizados já entra confirmado
+create or replace function private.auto_confirmar_autorizado() returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  if exists (select 1 from public.autorizados where email = lower(trim(new.email))) then
+    new.email_confirmed_at := coalesce(new.email_confirmed_at, now());
+  end if;
+  return new;
+end;
+$$;
+create trigger auto_confirmar_autorizado before insert on auth.users for each row execute function private.auto_confirmar_autorizado();
+update auth.users set email_confirmed_at = now() where email_confirmed_at is null and lower(email) in (select email from public.autorizados);
+
+-- festas de 2026
+insert into public.eventos (ano, nome, data, ordem) values
+  (2026, 'Maráca',   '2026-02-07', 1),
+  (2026, 'Saráva',   '2026-04-21', 2),
+  (2026, 'Arraiou',  '2026-06-20', 3),
+  (2026, 'Arcana',   '2026-08-15', 4),
+  (2026, 'Takeover', '2026-09-04', 5),
+  (2026, 'Saráva',   '2026-10-22', 6),
+  (2026, 'Formados', '2026-12-12', 7);
