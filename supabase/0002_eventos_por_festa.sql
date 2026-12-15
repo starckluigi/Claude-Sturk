@@ -45,11 +45,11 @@ create trigger auto_confirmar_autorizado before insert on auth.users for each ro
 update auth.users set email_confirmed_at = now() where email_confirmed_at is null and lower(email) in (select email from public.autorizados);
 
 -- festas de 2026
-insert into public.eventos (ano, nome, data, ordem) values
-  (2026, 'Maráca',   '2026-02-07', 1),
-  (2026, 'Saráva',   '2026-04-21', 2),
-  (2026, 'Arraiou',  '2026-06-20', 3),
-  (2026, 'Arcana',   '2026-08-15', 4),
-  (2026, 'Takeover', '2026-09-04', 5),
-  (2026, 'Saráva',   '2026-10-22', 6),
-  (2026, 'Formados', '2026-12-12', 7);
+insert into public.eventos (ano, nome, data, ordem, flyer_url, info) values
+  (2026, 'Maracá',   '2026-02-07', 1, '/flyers/maraca.jpg', E'Full open bar\nAtrações: MC Luuky + 2 atrações surpresa'),
+  (2026, 'Saravá',   '2026-04-21', 2, '/flyers/sarava-abril.jpg', null),
+  (2026, 'Arraiou',  '2026-06-20', 3, null, null),
+  (2026, 'Arcana',   '2026-08-15', 4, null, null),
+  (2026, 'Takeover', '2026-09-04', 5, null, null),
+  (2026, 'Saravá Halloween Edition', '2026-10-22', 6, '/flyers/sarava-halloween.jpg', E'Halloween Edition\nAtrações confirmadas: Kayblack & Lan\nOpen premium'),
+  (2026, 'Formados', '2026-12-12', 7, null, null);
