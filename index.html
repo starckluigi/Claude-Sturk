@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0f14">
-<title>Promoters</title>
+<meta name="theme-color" content="#000000">
+<title>Live The Backstage</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Live The Backstage">
+<meta name="application-name" content="Live The Backstage">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#0f0f14; --card:#1a1a22; --card2:#22222c; --line:#2e2e3a;
-  --text:#f2f2f5; --muted:#9a9aab; --accent:#7c5cff; --accent2:#a48bff;
+  --bg:#000000; --card:#0e0e0e; --card2:#171717; --line:#262626;
+  --text:#ffffff; --muted:#9a9a9a; --accent:#ffffff; --accent2:#ffffff;
   --ok:#2ecc8f; --bad:#ff5c7a; --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,7 +34,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;font-wei
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .top h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .top small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
-.btn{background:var(--accent);color:#fff;font-weight:700;padding:15px 18px;border-radius:12px;width:100%;transition:.15s}
+.btn{background:var(--accent);color:#000;font-weight:700;padding:15px 18px;border-radius:12px;width:100%;transition:.15s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);width:auto;padding:9px 14px;font-weight:600;font-size:13px}
@@ -37,13 +45,13 @@ label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;font-wei
 @media(min-width:800px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
 .stat .k{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .stat .v{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-.stat.hero{grid-column:1/-1;background:linear-gradient(135deg,#4b2fd6,#7c5cff 60%,#a48bff)}
-.stat.hero .k{color:#e4dcff}.stat.hero .v{font-size:34px}
+.stat.hero{grid-column:1/-1;background:#fff;color:#000;border-color:#fff}
+.stat.hero .k{color:#555}.stat.hero .v{font-size:34px}
 .sec{margin-top:24px}
 .sec h2{font-size:16px;font-weight:700;margin-bottom:12px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(15,15,20,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .tabs button{flex:1;max-width:160px;background:none;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
-.tabs button.on{color:#fff;background:var(--card2)}
+.tabs button.on{color:#000;background:#fff}
 .tabs svg{width:22px;height:22px}
 .drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--card);transition:.15s}
 .drop.has{border-color:var(--ok);border-style:solid;color:var(--text)}
@@ -55,7 +63,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;font-wei
 .row .val{font-weight:800;white-space:nowrap}
 .row .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .bar{height:22px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
-.bar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px;transition:width .6s}
+.bar>div{height:100%;background:#fff;border-radius:99px;transition:width .6s}
 .pct{font-size:48px;font-weight:800;letter-spacing:-.03em}
 .muted{color:var(--muted)}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:50;font-weight:600;font-size:14px;max-width:90vw}
@@ -79,6 +87,11 @@ td.r,th.r{text-align:right}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.5s infinite}
 @keyframes pulse{50%{opacity:.3}}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand .mk{width:40px;height:40px;border-radius:10px;border:1px solid #333}
+.brand b{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.24em;font-weight:600;margin-top:2px}
+.tbrand{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -112,7 +125,7 @@ const ICON = {
 function renderAuth(mode='login'){
   if (mode==='escolha'){
     app.innerHTML = `
-    <div class="auth">
+    <div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div>
       <h1>Criar conta</h1>
       <p class="muted" style="margin-top:6px">Escolha seu tipo de acesso. Só emails autorizados conseguem se cadastrar.</p>
       <button class="btn" style="margin-top:28px" id="cp">Cadastre-se como promoter</button>
@@ -127,7 +140,7 @@ function renderAuth(mode='login'){
   const cad = mode==='promoter' || mode==='socio';
   const tipoTxt = mode==='socio' ? 'sócio' : 'promoter';
   app.innerHTML = `
-  <div class="auth">
+  <div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div>
     <h1>${cad?'Cadastro de '+tipoTxt:'Entrar'}</h1>
     <p class="muted" style="margin-top:6px">${cad?'Use o email que foi autorizado como '+tipoTxt+'.':'Acesse seu painel.'}</p>
     <form id="f">
@@ -219,7 +232,7 @@ function bindModo(){
   b.onclick=()=>{ S.modo = S.modo==='promoter'?'socio':'promoter'; try{localStorage.setItem('modo',S.modo);}catch(e){} S.tab=null; render(); window.scrollTo(0,0); };
 }
 function renderBloqueado(){
-  app.innerHTML = `<div class="auth"><h1>Acesso não autorizado</h1>
+  app.innerHTML = `<div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div><h1>Acesso não autorizado</h1>
     <p class="muted" style="margin-top:10px">Seu email não está mais na lista de acesso. Fale com o administrador.</p>
     <button class="btn" style="margin-top:24px" id="sair">Sair</button></div>`;
   bindSair();
@@ -229,7 +242,7 @@ function tabsBar(items){
 }
 function bindTabs(){ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); window.scrollTo(0,0); }); }
 function header(title, sub){
-  return `<div class="top"><div><h1>${title}</h1><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px">${trocaModo()}<button class="btn ghost" id="sair">Sair</button></div></div>`;
+  return `<div class="top"><div><div class="tbrand">Live The Backstage</div><h1>${title}</h1><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px">${trocaModo()}<button class="btn ghost" id="sair">Sair</button></div></div>`;
 }
 function bindSair(){ $('#sair').onclick = async()=>{ await sb.auth.signOut(); }; bindModo(); }
 
@@ -259,7 +272,7 @@ function renderPromoter(){
     body = `
     <div class="grid">
       <div class="card stat hero"><div class="k">Você já ganhou</div><div class="v">${brl(G.ganho)}</div>
-        <div style="font-size:13px;color:#e4dcff;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
+        <div style="font-size:13px;color:#555;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
       <div class="card stat"><div class="k">Total vendido</div><div class="v">${brl(total)}</div></div>
       <div class="card stat"><div class="k">Ingressos</div><div class="v">${nIng}</div></div>
     </div>
