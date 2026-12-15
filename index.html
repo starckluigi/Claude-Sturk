@@ -171,6 +171,20 @@ td.r,th.r{text-align:right}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto}
 .modal img{width:100%;border-radius:10px}
 .fade{animation:fade .2s ease}
+/* marca LTB espalhada */
+body:before{content:"";position:fixed;inset:0;background:url('/icons/logo.png') center 62%/min(150vw,900px) auto no-repeat;opacity:.035;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+.bar-top .lg-mini{height:26px;width:auto;opacity:.9}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin:44px 0 8px;opacity:.55}
+.foot img{width:120px}
+.foot span{font-size:10px;letter-spacing:.28em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.year .wm{position:absolute;right:-30px;bottom:-14px;width:230px;opacity:.06;pointer-events:none}
+.year.cur .wm{filter:invert(1);opacity:.06}
+.tile.main .wm{position:absolute;right:-18px;bottom:-10px;width:120px;opacity:.06;filter:invert(1);pointer-events:none}
+.ev .fl.none{flex-direction:column;gap:6px}
+.minidash{position:relative}
+.stat.big{position:relative;overflow:hidden}
+.stat.big .wm{position:absolute;right:-20px;bottom:-12px;width:170px;filter:invert(1);opacity:.05;pointer-events:none}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -389,9 +403,12 @@ function render(){
 function topo(voltarPara){
   const admin = S.profile?.role==='admin';
   return `<div class="bar-top">${voltarPara ? back(voltarPara) : `<img class="lg" src="${LOGO}" alt="Live The Backstage">`}
-    <div class="acts-top">${admin && !voltarPara ? `<button class="btn ghost" id="modo">${S.modo==='promoter'?'Ver como sócio':'Ver como promoter'}</button>`:''}${!voltarPara?'<button class="btn ghost" id="sair">Sair</button>':''}</div></div>`;
+    <div class="acts-top">${voltarPara?`<img class="lg-mini" src="${LOGO}" alt="Live The Backstage">`:''}${admin && !voltarPara ? `<button class="btn ghost" id="modo">${S.modo==='promoter'?'Ver como sócio':'Ver como promoter'}</button>`:''}${!voltarPara?'<button class="btn ghost" id="sair">Sair</button>':''}</div></div>`;
 }
+const FOOT = `<div class="foot"><img src="${LOGO}" alt="Live The Backstage"><span>Plataforma oficial</span></div>`;
+function addFoot(){ const w=$('.wrap'); if (w && !w.querySelector('.foot')) w.insertAdjacentHTML('beforeend', FOOT); }
 function bindTopo(){
+  addFoot();
   bindGo();
   const s=$('#sair'); if (s) s.onclick = async()=>{ await sb.auth.signOut(); };
   const m=$('#modo'); if (m) m.onclick=()=>{ S.modo = S.modo==='promoter'?'socio':'promoter'; try{localStorage.setItem('modo',S.modo);}catch(e){} render(); };
@@ -415,7 +432,7 @@ function renderHome(){
     const vs = S.vendas.filter(v=>ids.has(v.evento_id) && (p==='socio' || v.promoter_id===S.user.id));
     const thumbs = evs.filter(e=>e.flyer_url).slice(0,3).map(e=>`<img src="${esc(e.flyer_url)}" alt="">`).join('');
     const linha = p==='socio' ? `<b>${brl0(soma(vs))}</b>faturado` : `<b>${ingressos(vs)} ingressos</b>vendidos por você`;
-    return `<button class="year ${a===anoAtual?'cur':''}" data-go="#/ano/${a}">
+    return `<button class="year ${a===anoAtual?'cur':''}" data-go="#/ano/${a}"><img class="wm" src="${LOGO}" alt="">
       ${thumbs?`<div class="thumbs">${thumbs}</div>`:''}
       <div><div class="kicker" style="${a===anoAtual?'color:#555':''}">${evs.length} ${evs.length===1?'festa':'festas'}</div><div class="n" style="margin-top:10px">${a}</div></div>
       <div class="m">${linha}</div></button>`;
@@ -475,7 +492,7 @@ function renderFesta(ev){
   app.innerHTML = `<div class="wrap fade">${topo('#/ano/'+ev.ano)}
     <div class="hero">${flyerBox(ev,'fl')}<div><div class="kicker">${ev.ano}${ev.data?' · '+dataCurta(ev.data):''}</div><div class="h1">${esc(ev.nome)}</div>${ev.local?`<p class="sub">${esc(ev.local)}</p>`:''}</div></div>
     <div class="minidash">${dash.map(([k,v])=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
-    <div class="tiles">${tiles.map(([c,s,ic,t,d])=>`<button class="tile ${c}" data-go="${base}/${s}"><span class="ic">${ic}</span><span><span class="t">${t}</span><span class="d" style="display:block">${d}</span></span></button>`).join('')}</div>
+    <div class="tiles">${tiles.map(([c,s,ic,t,d])=>`<button class="tile ${c}" data-go="${base}/${s}">${c==='main'?`<img class="wm" src="${LOGO}" alt="">`:''}<span class="ic">${ic}</span><span><span class="t">${t}</span><span class="d" style="display:block">${d}</span></span></button>`).join('')}</div>
   </div>`;
   bindTopo();
 }
@@ -554,7 +571,7 @@ function secGanhos(ev){
   const pctMeta = cada ? (G.noCiclo/cada*100) : 0;
   return `
   <div class="grid">
-    <div class="card stat big"><div class="k">Você já ganhou nesta festa</div><div class="v">${brl(G.ganho)}</div>
+    <div class="card stat big"><img class="wm" src="${LOGO}" alt=""><div class="k">Você já ganhou nesta festa</div><div class="v">${brl(G.ganho)}</div>
       <div style="font-size:13px;color:#555;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
     <div class="card stat"><div class="k">Total vendido</div><div class="v">${brl(G.total)}</div></div>
     <div class="card stat"><div class="k">Ingressos</div><div class="v">${G.qtd}</div></div>
@@ -618,7 +635,7 @@ function secFaturamento(ev){
   const pc = Number(S.config.comissao_percentual)||0;
   return `<div style="margin:-12px 0 14px"><span class="live">ao vivo</span></div>
   <div class="grid g4">
-    <div class="card stat big"><div class="k">Faturamento Pix</div><div class="v">${brl(tot)}</div></div>
+    <div class="card stat big"><img class="wm" src="${LOGO}" alt=""><div class="k">Faturamento Pix</div><div class="v">${brl(tot)}</div></div>
     <div class="card stat"><div class="k">Hoje</div><div class="v">${brl0(soma(vs.filter(v=>new Date(v.created_at).toDateString()===hoje)))}</div></div>
     <div class="card stat"><div class="k">Ingressos</div><div class="v">${nI}</div></div>
     <div class="card stat"><div class="k">Ticket médio</div><div class="v">${brl0(nI?tot/nI:0)}</div></div>
