@@ -87,10 +87,12 @@ td.r,th.r{text-align:right}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.5s infinite}
 @keyframes pulse{50%{opacity:.3}}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:36px}
+.brand .lg{width:220px;max-width:70%;height:auto;display:block}
 .brand .mk{width:40px;height:40px;border-radius:10px;border:1px solid #333}
 .brand b{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.24em;font-weight:600;margin-top:2px}
+.tlogo{width:110px;height:auto;display:block;margin-bottom:8px;opacity:.95}
 .tbrand{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
 </style>
 </head>
@@ -125,7 +127,7 @@ const ICON = {
 function renderAuth(mode='login'){
   if (mode==='escolha'){
     app.innerHTML = `
-    <div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div>
+    <div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div>
       <h1>Criar conta</h1>
       <p class="muted" style="margin-top:6px">Escolha seu tipo de acesso. Só emails autorizados conseguem se cadastrar.</p>
       <button class="btn" style="margin-top:28px" id="cp">Cadastre-se como promoter</button>
@@ -140,7 +142,7 @@ function renderAuth(mode='login'){
   const cad = mode==='promoter' || mode==='socio';
   const tipoTxt = mode==='socio' ? 'sócio' : 'promoter';
   app.innerHTML = `
-  <div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div>
+  <div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div>
     <h1>${cad?'Cadastro de '+tipoTxt:'Entrar'}</h1>
     <p class="muted" style="margin-top:6px">${cad?'Use o email que foi autorizado como '+tipoTxt+'.':'Acesse seu painel.'}</p>
     <form id="f">
@@ -232,7 +234,7 @@ function bindModo(){
   b.onclick=()=>{ S.modo = S.modo==='promoter'?'socio':'promoter'; try{localStorage.setItem('modo',S.modo);}catch(e){} S.tab=null; render(); window.scrollTo(0,0); };
 }
 function renderBloqueado(){
-  app.innerHTML = `<div class="auth"><div class="brand"><img class="mk" src="/icons/icon-192.png" alt=""><div><b>Live The Backstage</b><small>PROMOTERS & SÓCIOS</small></div></div><h1>Acesso não autorizado</h1>
+  app.innerHTML = `<div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div><h1>Acesso não autorizado</h1>
     <p class="muted" style="margin-top:10px">Seu email não está mais na lista de acesso. Fale com o administrador.</p>
     <button class="btn" style="margin-top:24px" id="sair">Sair</button></div>`;
   bindSair();
@@ -242,7 +244,7 @@ function tabsBar(items){
 }
 function bindTabs(){ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); window.scrollTo(0,0); }); }
 function header(title, sub){
-  return `<div class="top"><div><div class="tbrand">Live The Backstage</div><h1>${title}</h1><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px">${trocaModo()}<button class="btn ghost" id="sair">Sair</button></div></div>`;
+  return `<div class="top"><div><img class="tlogo" src="/icons/logo.png" alt="Live The Backstage"><h1>${title}</h1><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px">${trocaModo()}<button class="btn ghost" id="sair">Sair</button></div></div>`;
 }
 function bindSair(){ $('#sair').onclick = async()=>{ await sb.auth.signOut(); }; bindModo(); }
 
