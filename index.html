@@ -14,46 +14,126 @@
 <meta name="apple-mobile-web-app-title" content="Live The Backstage">
 <meta name="application-name" content="Live The Backstage">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#000000; --card:#0e0e0e; --card2:#171717; --line:#262626;
-  --text:#ffffff; --muted:#9a9a9a; --accent:#ffffff; --accent2:#ffffff;
-  --ok:#2ecc8f; --bad:#ff5c7a; --radius:16px;
+  --bg:#000; --card:#0d0d0d; --card2:#161616; --line:#242424; --line2:#333;
+  --text:#fff; --muted:#9a9a9a; --dim:#6b6b6b;
+  --ok:#2ecc8f; --bad:#ff5c7a; --radius:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;padding-bottom:90px}
-button{font:inherit;cursor:pointer;border:0}
-input,select{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+a{color:inherit}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;width:100%;outline:none}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#fff}
 label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;font-weight:500}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px}
-.wide{max-width:1100px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.top small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
-.btn{background:var(--accent);color:#000;font-weight:700;padding:15px 18px;border-radius:12px;width:100%;transition:.15s}
+.wrap{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+
+/* botões */
+.btn{background:#fff;color:#000;font-weight:800;padding:16px 18px;border-radius:14px;width:100%;transition:transform .15s,opacity .15s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);width:auto;padding:9px 14px;font-weight:600;font-size:13px}
-.btn.small{width:auto;padding:9px 14px;font-size:13px}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text);width:auto;padding:9px 14px;font-weight:600;font-size:13px}
+.btn.small{width:auto;padding:10px 16px;font-size:14px}
 .btn.danger{background:transparent;color:var(--bad);border:1px solid #4a2530}
+.link{color:var(--muted);font-weight:600;margin-top:18px;width:100%;padding:8px}
+.link b{color:#fff}
+
+/* barra do topo */
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;min-height:44px}
+.bar-top .lg{height:34px;width:auto;display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:10px 12px 10px 4px;margin-left:-4px}
+.back svg{width:22px;height:22px}
+.acts-top{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* títulos */
+.kicker{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.h1{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.sub{color:var(--muted);margin-top:6px;font-size:15px}
+.sec{margin-top:26px}
+.sec-t{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+
+/* boas-vindas */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;max-width:460px;margin:0 auto;padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
+.welcome .logo{width:78%;max-width:320px;display:block;margin:0 auto}
+.welcome h1{text-align:center;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:34px}
+.welcome p.sub{text-align:center}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.entry button{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 14px 18px;text-align:left;display:flex;flex-direction:column;gap:14px;min-height:150px;transition:.15s}
+.entry button:active{transform:scale(.97);background:var(--card2)}
+.entry .ic{width:44px;height:44px;border-radius:12px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
+.entry .ic svg{width:24px;height:24px}
+.entry .t{font-weight:800;font-size:16px;line-height:1.2;margin-top:auto}
+.entry .t small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:4px}
+
+.auth{max-width:420px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 40px}
+.auth .logo{width:150px;display:block;margin:18px 0 30px}
+.tag{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* cartões de navegação */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;min-height:150px;transition:.15s;position:relative;overflow:hidden}
+.tile:active{transform:scale(.98);background:var(--card2)}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.tile .ic svg{width:22px;height:22px}
+.tile.main{background:#fff;color:#000;border-color:#fff}
+.tile.main .ic{background:#000;color:#fff;border-color:#000}
+.tile.main .d{color:#555}
+.tile .t{font-weight:800;font-size:16px;line-height:1.2;margin-top:auto}
+.tile .d{color:var(--muted);font-size:12px;font-weight:500;margin-top:4px;line-height:1.35}
+.tile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+.tile.wide .t{margin-top:0}
+.tile .arrow{margin-left:auto;color:var(--dim)}
+
+/* anos */
+.years{display:grid;gap:12px}
+.year{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;text-align:left;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:150px;position:relative;overflow:hidden;transition:.15s}
+.year:active{transform:scale(.98)}
+.year .n{font-size:68px;font-weight:900;letter-spacing:-.05em;line-height:.85}
+.year .m{text-align:right;color:var(--muted);font-size:13px;font-weight:600;line-height:1.5}
+.year .m b{color:#fff;font-size:15px;display:block}
+.year.cur{background:#fff;color:#000;border-color:#fff}
+.year.cur .m{color:#555}.year.cur .m b{color:#000}
+.year .thumbs{position:absolute;top:16px;right:16px;display:flex}
+.year .thumbs img{width:34px;height:42px;object-fit:cover;border-radius:6px;border:2px solid var(--card);margin-left:-10px}
+.year.cur .thumbs img{border-color:#fff}
+
+/* festas */
+.events{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.events{grid-template-columns:repeat(3,1fr)}}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;transition:.15s;display:flex;flex-direction:column}
+.ev:active{transform:scale(.98)}
+.ev .fl{aspect-ratio:4/5;background:#111 center/cover no-repeat;position:relative}
+.ev .fl.none{display:flex;align-items:center;justify-content:center}
+.ev .fl.none img{width:60%;opacity:.25}
+.ev .bd{padding:12px 14px 14px}
+.ev .nm{font-weight:800;font-size:15px;line-height:1.2}
+.ev .dt{color:var(--muted);font-size:12px;margin-top:4px}
+
+/* cabeçalho da festa */
+.hero{display:flex;gap:16px;align-items:flex-end;margin-bottom:20px}
+.hero .fl{width:118px;flex:none;aspect-ratio:4/5;border-radius:16px;background:#111 center/cover no-repeat;border:1px solid var(--line)}
+.hero .fl.none{display:flex;align-items:center;justify-content:center}
+.hero .fl.none img{width:62%;opacity:.25}
+.hero .h1{font-size:26px}
+.minidash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.minidash>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.minidash .k{color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.minidash .v{font-size:17px;font-weight:800;margin-top:6px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* conteúdo */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:800px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
 .stat .k{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .stat .v{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-.stat.hero{grid-column:1/-1;background:#fff;color:#000;border-color:#fff}
-.stat.hero .k{color:#555}.stat.hero .v{font-size:34px}
-.sec{margin-top:24px}
-.sec h2{font-size:16px;font-weight:700;margin-bottom:12px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
-.tabs button{flex:1;max-width:160px;background:none;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
-.tabs button.on{color:#000;background:#fff}
-.tabs svg{width:22px;height:22px}
-.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--card);transition:.15s}
+.stat.big{grid-column:1/-1;background:#fff;color:#000;border-color:#fff}
+.stat.big .k{color:#555}.stat.big .v{font-size:34px}
+.drop{border:2px dashed var(--line2);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--card);transition:.15s}
 .drop.has{border-color:var(--ok);border-style:solid;color:var(--text)}
 .drop img{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}
 .list .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -62,38 +142,36 @@ label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;font-wei
 .row .meta{color:var(--muted);font-size:12px;margin-top:3px}
 .row .val{font-weight:800;white-space:nowrap}
 .row .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.bar{height:22px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
-.bar>div{height:100%;background:#fff;border-radius:99px;transition:width .6s}
-.pct{font-size:48px;font-weight:800;letter-spacing:-.03em}
+.prog{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.prog>div{height:100%;background:#fff;border-radius:99px;transition:width .6s}
+.pct{font-size:48px;font-weight:900;letter-spacing:-.03em}
 .muted{color:var(--muted)}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:50;font-weight:600;font-size:14px;max-width:90vw}
-.toast.ok{border-color:var(--ok)}.toast.bad{border-color:var(--bad)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
-.modal .box{background:var(--card);border-radius:var(--radius);padding:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto}
-.modal img{width:100%;border-radius:10px}
-.auth{max-width:400px;margin:0 auto;padding:60px 20px}
-.auth h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
-.link{background:none;color:var(--accent2);font-weight:600;margin-top:18px;width:100%}
+.pill{display:inline-block;background:var(--card2);color:var(--muted);font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);font-weight:600}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--muted);font-size:12px;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
 td{padding:12px 6px;border-bottom:1px solid var(--line)}
 td.r,th.r{text-align:right}
 .inline{display:flex;gap:8px;align-items:center}
-.inline input{flex:1}
+.inline>input,.inline>select{flex:1}
 .filters{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .filters>*{flex:1;min-width:150px}
-.pill{display:inline-block;background:var(--card2);color:var(--muted);font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);font-weight:600}
-.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.empty{text-align:center;color:var(--muted);padding:30px 0}
-.brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:36px}
-.brand .lg{width:220px;max-width:70%;height:auto;display:block}
-.brand .mk{width:40px;height:40px;border-radius:10px;border:1px solid #333}
-.brand b{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.24em;font-weight:600;margin-top:2px}
-.tlogo{width:110px;height:auto;display:block;margin-bottom:8px;opacity:.95}
-.tbrand{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.info{white-space:pre-wrap;line-height:1.6;font-size:15px}
+.kv{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}
+.kv .k{color:var(--muted);width:70px;flex:none;font-size:13px;padding-top:1px}
+.kv .v{font-weight:600}
+.flyer-big{width:100%;border-radius:var(--radius);display:block;border:1px solid var(--line)}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;z-index:50;font-weight:600;font-size:14px;max-width:90vw}
+.toast.ok{border-color:var(--ok)}.toast.bad{border-color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto}
+.modal img{width:100%;border-radius:10px}
+.fade{animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -105,66 +183,95 @@ const SUPABASE_KEY = 'sb_publishable_ustorrXAP4PxHGN_5Hfyqg_O4i6jdv3';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const app = $('#app');
 const brl = n => (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0 = n => (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const dt = s => new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dataEv = d => d ? new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}) : '';
+const dataCurta = d => d ? new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','') : 'Data a definir';
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parseValor = v => { v = String(v).trim().replace(/[R$\s]/g,''); if (v.includes(',')) v = v.replace(/\./g,'').replace(',','.'); return parseFloat(v); };
+const LOGO = '/icons/logo.png';
+const ANOS_FIXOS = [2026, 2027];
 
-let S = { modo:(()=>{try{return localStorage.getItem('modo')||'socio'}catch(e){return 'socio'}})(), user:null, profile:null, config:{comissao_percentual:0,custo_festa:0,bonus_valor:0,bonus_a_cada:0}, vendas:[], tab:null, channel:null };
+let S = {
+  modo:(()=>{try{return localStorage.getItem('modo')||'socio'}catch(e){return 'socio'}})(),
+  user:null, profile:null, ready:false,
+  config:{comissao_percentual:0,bonus_valor:0,bonus_a_cada:0},
+  eventos:[], vendas:[], autorizados:null, channel:null
+};
 
 function toast(msg, kind='ok'){ const t=document.createElement('div'); t.className='toast '+kind; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3200); }
 
+const I = (p,extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${p}</svg>`;
 const ICON = {
-  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
-  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
-  party:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21l5-14 9 9-14 5zM14 3l1 3M20 9l-3 1M18 3l-2 3"/></svg>',
-  sheet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>',
+  back: I('<path d="M15 18l-6-6 6-6"/>'),
+  next: I('<path d="M9 18l6-6-6-6"/>'),
+  star: I('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),
+  mic: I('<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>'),
+  send: I('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>'),
+  money: I('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
+  info: I('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>'),
+  share: I('<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/>'),
+  chart: I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  list: I('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+  target: I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  users: I('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
 };
 
-/* ---------- AUTH ---------- */
-function renderAuth(mode='login'){
-  if (mode==='escolha'){
-    app.innerHTML = `
-    <div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div>
-      <h1>Criar conta</h1>
-      <p class="muted" style="margin-top:6px">Escolha seu tipo de acesso. Só emails autorizados conseguem se cadastrar.</p>
-      <button class="btn" style="margin-top:28px" id="cp">Cadastre-se como promoter</button>
-      <button class="btn" style="margin-top:12px;background:var(--card2);border:1px solid var(--line)" id="cs">Cadastre-se como sócio</button>
-      <button class="link" id="sw">Já tenho conta — entrar</button>
-    </div>`;
-    $('#cp').onclick = () => renderAuth('promoter');
-    $('#cs').onclick = () => renderAuth('socio');
-    $('#sw').onclick = () => renderAuth('login');
-    return;
-  }
-  const cad = mode==='promoter' || mode==='socio';
-  const tipoTxt = mode==='socio' ? 'sócio' : 'promoter';
+/* ---------- NAVEGAÇÃO (hash, para o voltar do celular funcionar) ---------- */
+const go = h => { if (location.hash === h) render(); else location.hash = h; };
+const route = () => (location.hash.replace(/^#\/?/,'')).split('/').filter(Boolean).map(decodeURIComponent);
+window.addEventListener('hashchange', ()=>{ render(); window.scrollTo(0,0); });
+function back(h){ return `<button class="back" data-go="${h}">${ICON.back}Voltar</button>`; }
+function bindGo(){ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go)); }
+
+/* ---------- ENTRADA ---------- */
+function renderWelcome(){
   app.innerHTML = `
-  <div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div>
-    <h1>${cad?'Cadastro de '+tipoTxt:'Entrar'}</h1>
-    <p class="muted" style="margin-top:6px">${cad?'Use o email que foi autorizado como '+tipoTxt+'.':'Acesse seu painel.'}</p>
+  <div class="welcome fade">
+    <img class="logo" src="${LOGO}" alt="Live The Backstage">
+    <h1>Bem-vindo à plataforma da LTB</h1>
+    <p class="sub">Escolha como você quer entrar</p>
+    <div class="entry">
+      <button data-go="#/entrar/socio"><span class="ic">${ICON.star}</span><span class="t">Entre como sócio<small>Faturamento e gestão</small></span></button>
+      <button data-go="#/entrar/promoter"><span class="ic">${ICON.mic}</span><span class="t">Entre como promoter<small>Vendas e ganhos</small></span></button>
+    </div>
+  </div>`;
+  bindGo();
+}
+function renderAuth(acao, tipo){
+  const cad = acao==='cadastro';
+  const tipoTxt = tipo==='socio' ? 'sócio' : 'promoter';
+  app.innerHTML = `
+  <div class="auth fade">
+    ${back('#/')}
+    <img class="logo" src="${LOGO}" alt="Live The Backstage">
+    <span class="tag">${tipoTxt}</span>
+    <div class="h1" style="margin-top:14px">${cad?'Criar conta':'Entrar'}</div>
+    <p class="sub">${cad?'Use o email que foi liberado para você como '+tipoTxt+'.':'Acesse seu painel de '+tipoTxt+'.'}</p>
     <form id="f">
       ${cad?'<label>Seu nome</label><input name="nome" required autocomplete="name">':''}
       <label>Email</label><input name="email" type="email" required autocomplete="email">
       <label>Senha</label><input name="senha" type="password" required minlength="6" autocomplete="${cad?'new-password':'current-password'}">
-      <button class="btn" style="margin-top:22px">${cad?'Criar conta':'Entrar'}</button>
+      <button class="btn" style="margin-top:24px">${cad?'Criar conta':'Entrar'}</button>
     </form>
-    <button class="link" id="sw">${cad?'Voltar':'Não tem conta? Cadastre-se'}</button>
+    <button class="link" data-go="#/${cad?'entrar':'cadastro'}/${tipo}">${cad?'Já tenho conta — <b>entrar</b>':'Primeiro acesso? <b>Criar conta</b>'}</button>
   </div>`;
-  $('#sw').onclick = () => renderAuth('escolha');
+  bindGo();
   $('#f').onsubmit = async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
     const b = e.target.querySelector('button'); b.disabled = true;
     let r;
-    if (cad) r = await sb.auth.signUp({ email:f.email.trim().toLowerCase(), password:f.senha, options:{ data:{ nome:f.nome, tipo:mode }, emailRedirectTo: location.origin + location.pathname } });
+    if (cad) r = await sb.auth.signUp({ email:f.email.trim().toLowerCase(), password:f.senha, options:{ data:{ nome:f.nome, tipo }, emailRedirectTo: location.origin + '/' } });
     else r = await sb.auth.signInWithPassword({ email:f.email.trim().toLowerCase(), password:f.senha });
-    if (cad && r.error && /database error/i.test(r.error.message)) { b.disabled=false; return toast('Este email não está autorizado como '+tipoTxt+'. Fale com o administrador.','bad'); }
     b.disabled = false;
+    if (cad && r.error && /database error/i.test(r.error.message)) return toast('Este email não está liberado como '+tipoTxt+'. Fale com um sócio.','bad');
     if (r.error) return toast(traduzErro(r.error.message),'bad');
-    if (cad && !r.data.session) { toast('Conta criada! Confirme pelo link enviado ao seu email.'); renderAuth('login'); }
+    if (cad && !r.data.session) { toast('Conta criada! Confirme pelo link enviado ao seu email.'); go('#/entrar/'+tipo); }
+    else { try{localStorage.setItem('modo', tipo);}catch(e){} S.modo = tipo; }
   };
 }
 function traduzErro(m){
@@ -175,7 +282,7 @@ function traduzErro(m){
   return m;
 }
 
-/* ---------- DATA ---------- */
+/* ---------- DADOS ---------- */
 async function loadAll(){
   const [{data:cfg},{data:prof}] = await Promise.all([
     sb.from('config').select('*').eq('id',1).single(),
@@ -183,7 +290,11 @@ async function loadAll(){
   ]);
   if (cfg) S.config = cfg;
   S.profile = prof;
-  await loadVendas();
+  await Promise.all([loadEventos(), loadVendas()]);
+}
+async function loadEventos(){
+  const {data,error} = await sb.from('eventos').select('*').eq('ativo',true).order('ano').order('ordem').order('data',{nullsFirst:false});
+  if (!error) S.eventos = data || [];
 }
 async function loadVendas(){
   let all=[], from=0;
@@ -194,113 +305,214 @@ async function loadVendas(){
   }
   S.vendas = all;
 }
+async function loadAutorizados(){
+  const {data,error} = await sb.from('autorizados').select('*').order('created_at',{ascending:false});
+  S.autorizados = error ? [] : data;
+}
 function subscribe(){
   if (S.channel) return;
-  S.channel = sb.channel('vendas-live')
+  S.channel = sb.channel('ltb-live')
     .on('postgres_changes',{event:'*',schema:'public',table:'vendas'}, async ()=>{ await loadVendas(); render(); })
-    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'config'}, async ()=>{ await loadAll(); render(); })
+    .on('postgres_changes',{event:'*',schema:'public',table:'eventos'}, async ()=>{ await loadEventos(); render(); })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'config'}, async ()=>{ const {data}=await sb.from('config').select('*').eq('id',1).single(); if(data) S.config=data; render(); })
     .subscribe();
 }
 async function verComprovante(path){
   const {data,error} = await sb.storage.from('comprovantes').createSignedUrl(path, 3600);
   if (error) return toast('Não foi possível abrir o comprovante','bad');
   const isPdf = /\.pdf$/i.test(path);
-  const m = document.createElement('div'); m.className='modal';
-  m.innerHTML = `<div class="box">
-    ${isPdf ? `<p style="margin-bottom:12px">Comprovante em PDF</p>` : `<img src="${data.signedUrl}" alt="Comprovante">`}
+  modal(`${isPdf ? `<p style="margin-bottom:12px">Comprovante em PDF</p>` : `<img src="${data.signedUrl}" alt="Comprovante">`}
     <div class="inline" style="margin-top:12px">
       <a class="btn small" href="${data.signedUrl}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Abrir em nova aba</a>
-      <button class="btn ghost" id="fx">Fechar</button>
-    </div></div>`;
-  m.onclick = e => { if (e.target===m || e.target.id==='fx') m.remove(); };
+      <button class="btn ghost" data-close>Fechar</button>
+    </div>`);
+}
+function modal(html){
+  const m = document.createElement('div'); m.className='modal';
+  m.innerHTML = `<div class="box">${html}</div>`;
+  m.onclick = e => { if (e.target===m || e.target.hasAttribute('data-close')) m.remove(); };
   document.body.appendChild(m);
 }
 
-/* ---------- ROUTER ---------- */
+/* ---------- REGRAS DE GANHO (por festa) ---------- */
+const qtdOf = v => Math.max(1, parseInt(v.quantidade,10)||1);
+const metaVenda = v => [qtdOf(v)+(qtdOf(v)===1?' ingresso':' ingressos'), v.instituicao?esc(v.instituicao):null, dt(v.created_at)].filter(Boolean).join(' · ');
+const fmtPct = n => String(Number(n)||0).replace('.',',') + '%';
+function calcGanhos(qtd, total){
+  const pc = Number(S.config.comissao_percentual)||0;
+  const cada = Number(S.config.bonus_a_cada)||0;
+  const bv = Number(S.config.bonus_valor)||0;
+  const comissao = total * pc / 100;
+  const metas = cada ? Math.floor(qtd / cada) : 0;
+  const bonus = metas * bv;
+  const noCiclo = cada ? qtd % cada : 0;
+  return { comissao, bonus, ganho: comissao + bonus, metas, noCiclo, faltam: cada ? cada - noCiclo : 0 };
+}
+const soma = l => l.reduce((a,v)=>a+Number(v.valor),0);
+const ingressos = l => l.reduce((a,v)=>a+qtdOf(v),0);
+const vendasEv = id => S.vendas.filter(v=>v.evento_id===id);
+const minhasEv = id => vendasEv(id).filter(v=>v.promoter_id===S.user.id);
+function ganhosPromoterEv(id){ const l=minhasEv(id); return {l, total:soma(l), qtd:ingressos(l), ...calcGanhos(ingressos(l), soma(l))}; }
+function rankingEv(id){
+  const por = {};
+  vendasEv(id).forEach(v=>{ const k=v.promoter_id; por[k] ??= {nome:v.profiles?.nome||v.profiles?.email||'—', qtd:0, total:0}; por[k].qtd+=qtdOf(v); por[k].total+=Number(v.valor); });
+  return Object.entries(por).map(([id,o])=>({id,...o, g:calcGanhos(o.qtd,o.total)})).sort((a,b)=>b.total-a.total);
+}
+
+/* ---------- ROTEADOR ---------- */
+const papel = () => { const r=S.profile?.role; if (r==='admin') return S.modo==='promoter'?'promoter':'socio'; return r; };
 function render(){
-  if (!S.profile) return;
-  const r = S.profile.role;
-  if (r==='admin') { if (S.modo==='promoter') renderPromoter(); else renderSocio(); }
-  else if (r==='socio') renderSocio();
-  else if (r==='promoter') renderPromoter();
-  else renderBloqueado();
+  const r = route();
+  if (!S.user){
+    if ((r[0]==='entrar'||r[0]==='cadastro') && ['socio','promoter'].includes(r[1])) return renderAuth(r[0], r[1]);
+    return renderWelcome();
+  }
+  if (!S.ready) return;
+  const p = papel();
+  if (!['socio','promoter'].includes(p)) return renderBloqueado();
+  if (r[0]==='ano' && r[1]) return renderAno(parseInt(r[1],10));
+  if (r[0]==='festa' && r[1]){
+    const ev = S.eventos.find(e=>e.id===r[1]);
+    if (!ev) return go('#/');
+    if (!r[2]) return renderFesta(ev);
+    return renderSecao(ev, r[2]);
+  }
+  if (r[0]==='acessos' && p==='socio') return renderAcessos();
+  return renderHome();
 }
-function trocaModo(){
-  if (S.profile?.role!=='admin') return '';
-  return `<button class="btn ghost" id="modo" style="margin-right:8px">${S.modo==='promoter'?'Ver como sócio':'Ver como promoter'}</button>`;
+function topo(voltarPara){
+  const admin = S.profile?.role==='admin';
+  return `<div class="bar-top">${voltarPara ? back(voltarPara) : `<img class="lg" src="${LOGO}" alt="Live The Backstage">`}
+    <div class="acts-top">${admin && !voltarPara ? `<button class="btn ghost" id="modo">${S.modo==='promoter'?'Ver como sócio':'Ver como promoter'}</button>`:''}${!voltarPara?'<button class="btn ghost" id="sair">Sair</button>':''}</div></div>`;
 }
-function bindModo(){
-  const b=$('#modo'); if (!b) return;
-  b.onclick=()=>{ S.modo = S.modo==='promoter'?'socio':'promoter'; try{localStorage.setItem('modo',S.modo);}catch(e){} S.tab=null; render(); window.scrollTo(0,0); };
+function bindTopo(){
+  bindGo();
+  const s=$('#sair'); if (s) s.onclick = async()=>{ await sb.auth.signOut(); };
+  const m=$('#modo'); if (m) m.onclick=()=>{ S.modo = S.modo==='promoter'?'socio':'promoter'; try{localStorage.setItem('modo',S.modo);}catch(e){} render(); };
 }
 function renderBloqueado(){
-  app.innerHTML = `<div class="auth"><div class="brand"><img class="lg" src="/icons/logo.png" alt="Live The Backstage"><small>PROMOTERS & SÓCIOS</small></div><h1>Acesso não autorizado</h1>
-    <p class="muted" style="margin-top:10px">Seu email não está mais na lista de acesso. Fale com o administrador.</p>
+  app.innerHTML = `<div class="auth fade"><img class="logo" src="${LOGO}" alt="Live The Backstage"><div class="h1">Acesso não liberado</div>
+    <p class="sub" style="margin-top:10px">Seu email não está na lista de acesso. Fale com um sócio da LTB.</p>
     <button class="btn" style="margin-top:24px" id="sair">Sair</button></div>`;
-  bindSair();
+  bindTopo();
 }
-function tabsBar(items){
-  return `<nav class="tabs">${items.map(([id,label,ic])=>`<button data-tab="${id}" class="${S.tab===id?'on':''}">${ICON[ic]}${label}</button>`).join('')}</nav>`;
-}
-function bindTabs(){ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); window.scrollTo(0,0); }); }
-function header(title, sub){
-  return `<div class="top"><div><img class="tlogo" src="/icons/logo.png" alt="Live The Backstage"><h1>${title}</h1><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px">${trocaModo()}<button class="btn ghost" id="sair">Sair</button></div></div>`;
-}
-function bindSair(){ $('#sair').onclick = async()=>{ await sb.auth.signOut(); }; bindModo(); }
 
-/* ---------- PROMOTER ---------- */
-function renderPromoter(){
-  if (!['nova','painel'].includes(S.tab)) S.tab='nova';
-  const nome = esc(S.profile.nome || S.profile.email);
-  let body='';
-  if (S.tab==='nova') body = `
-    <form id="fv">
-      <label>Comprovante da venda</label>
-      <div class="drop" id="drop"><div id="dropTxt"><b>Toque para anexar</b><br><span style="font-size:13px">foto ou print do Pix (imagem ou PDF)</span></div></div>
-      <input type="file" id="file" accept="image/*,application/pdf" hidden>
-      <label>Email do comprador</label><input name="email" type="email" required placeholder="comprador@email.com">
-      <label>Quantidade de ingressos</label><input name="qtd" type="number" inputmode="numeric" min="1" max="500" step="1" value="1" required>
-      <label>Escola ou faculdade <span style="opacity:.7">(opcional)</span></label><input name="inst" placeholder="Ex.: Mackenzie">
-      <label>Valor da venda</label><input name="valor" required inputmode="decimal" placeholder="R$ 0,00">
-      <button class="btn" style="margin-top:24px" id="bEnv">Registrar venda</button>
-    </form>`;
-  else {
-    const minhas = S.vendas.filter(v=>v.promoter_id===S.user.id);
-    const total = minhas.reduce((a,v)=>a+Number(v.valor),0);
-    const nIng = minhas.reduce((a,v)=>a+qtdOf(v),0);
-    const G = calcGanhos(nIng, total);
-    const cada = Number(S.config.bonus_a_cada)||0;
-    const pctMeta = cada ? (G.noCiclo/cada*100) : 0;
-    body = `
-    <div class="grid">
-      <div class="card stat hero"><div class="k">Você já ganhou</div><div class="v">${brl(G.ganho)}</div>
-        <div style="font-size:13px;color:#555;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
-      <div class="card stat"><div class="k">Total vendido</div><div class="v">${brl(total)}</div></div>
-      <div class="card stat"><div class="k">Ingressos</div><div class="v">${nIng}</div></div>
-    </div>
-    ${cada ? `<div class="card sec">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-        <h2 style="margin:0">Próxima meta</h2><span class="pill">${G.metas} ${G.metas===1?'meta batida':'metas batidas'}</span></div>
-      <div class="bar"><div style="width:${pctMeta}%"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:14px" class="muted"><span>${G.noCiclo} de ${cada} ingressos</span><span>+${brl(S.config.bonus_valor)}</span></div>
-      <p style="margin-top:14px;font-weight:700;font-size:17px">Faltam ${G.faltam} ${G.faltam===1?'ingresso':'ingressos'} para ganhar mais ${brl(S.config.bonus_valor)}</p>
-      <p class="muted" style="font-size:13px;margin-top:4px">A cada ${cada} ingressos vendidos você ganha ${brl(S.config.bonus_valor)} de bônus.</p>
-    </div>` : ''}
-    <div class="sec"><h2>Minhas vendas</h2>
-      <div class="card list">${minhas.length? minhas.map(v=>`
-        <div class="row"><div style="min-width:0"><div class="who">${esc(v.email_comprador)}</div>
-          <div class="meta">${metaVenda(v)}</div>
-          <div class="acts"><button class="btn ghost" data-comp="${esc(v.comprovante_path)}">Ver comprovante</button></div></div>
-          <div class="val">${brl(v.valor)}</div></div>`).join('') : '<div class="empty">Nenhuma venda ainda. Bora vender!</div>'}
-      </div></div>`;
-  }
-  app.innerHTML = `<div class="wrap">${header(S.tab==='nova'?'Nova venda':'Meu painel', 'Olá, '+nome)}${body}</div>`
-    + tabsBar([['nova','Nova venda','plus'],['painel','Meu painel','chart']]);
-  bindTabs(); bindSair();
-  document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>verComprovante(b.dataset.comp));
-  if (S.tab==='nova') bindNovaVenda();
+/* ---------- INÍCIO: cartões dos anos ---------- */
+function anos(){ return [...new Set([...ANOS_FIXOS, ...S.eventos.map(e=>e.ano)])].sort(); }
+function renderHome(){
+  const p = papel();
+  const nome = esc((S.profile.nome||S.profile.email||'').split(' ')[0]);
+  const anoAtual = new Date().getFullYear();
+  const cards = anos().map(a=>{
+    const evs = S.eventos.filter(e=>e.ano===a);
+    const ids = new Set(evs.map(e=>e.id));
+    const vs = S.vendas.filter(v=>ids.has(v.evento_id) && (p==='socio' || v.promoter_id===S.user.id));
+    const thumbs = evs.filter(e=>e.flyer_url).slice(0,3).map(e=>`<img src="${esc(e.flyer_url)}" alt="">`).join('');
+    const linha = p==='socio' ? `<b>${brl0(soma(vs))}</b>faturado` : `<b>${ingressos(vs)} ingressos</b>vendidos por você`;
+    return `<button class="year ${a===anoAtual?'cur':''}" data-go="#/ano/${a}">
+      ${thumbs?`<div class="thumbs">${thumbs}</div>`:''}
+      <div><div class="kicker" style="${a===anoAtual?'color:#555':''}">${evs.length} ${evs.length===1?'festa':'festas'}</div><div class="n" style="margin-top:10px">${a}</div></div>
+      <div class="m">${linha}</div></button>`;
+  }).join('');
+  app.innerHTML = `<div class="wrap fade">${topo()}
+    <div class="kicker">${p==='socio'?'Painel do sócio':'Painel do promoter'}</div>
+    <div class="h1">Olá, ${nome||'bem-vindo'}</div>
+    <p class="sub">Escolha o ano para ver as festas.</p>
+    <div class="years sec">${cards}</div>
+    ${p==='socio'?`<div class="sec"><div class="sec-t">Gestão</div><div class="tiles">
+      <button class="tile wide" data-go="#/acessos"><span class="ic">${ICON.users}</span><span><span class="t">Promoters e acessos</span><span class="d" style="display:block">Liberar emails e regras de comissão</span></span><span class="arrow">${ICON.next}</span></button>
+    </div></div>`:''}
+  </div>`;
+  bindTopo();
 }
-function bindNovaVenda(){
+
+/* ---------- ANO: cartões das festas ---------- */
+function flyerBox(ev, cls){
+  return ev.flyer_url ? `<div class="${cls}" style="background-image:url('${esc(ev.flyer_url)}')"></div>` : `<div class="${cls} none"><img src="${LOGO}" alt=""></div>`;
+}
+function renderAno(a){
+  const evs = S.eventos.filter(e=>e.ano===a);
+  app.innerHTML = `<div class="wrap fade">${topo('#/')}
+    <div class="kicker">Festas</div><div class="h1">${a}</div>
+    <div class="sec">${evs.length ? `<div class="events">${evs.map(e=>`
+      <button class="ev" data-go="#/festa/${e.id}">${flyerBox(e,'fl')}
+        <div class="bd"><div class="nm">${esc(e.nome)}</div><div class="dt">${dataCurta(e.data)}${e.local?' · '+esc(e.local):''}</div></div>
+      </button>`).join('')}</div>`
+      : `<div class="card empty"><div style="font-weight:700;color:#fff">Nenhuma festa em ${a} ainda</div><p style="margin-top:6px;font-size:14px">As festas aparecem aqui assim que forem cadastradas.</p></div>`}
+    </div></div>`;
+  bindTopo();
+}
+
+/* ---------- FESTA: mini dashboard + cartões ---------- */
+function renderFesta(ev){
+  const p = papel(); const base = '#/festa/'+ev.id;
+  let dash, tiles;
+  if (p==='promoter'){
+    const G = ganhosPromoterEv(ev.id);
+    dash = [['Seus ganhos',brl(G.ganho)],['Ingressos',G.qtd],['Vendido',brl0(G.total)]];
+    tiles = [
+      ['main','venda',ICON.send,'Envie suas vendas aqui!','Comprovante Pix e dados do comprador'],
+      ['','ganhos',ICON.money,'Veja seu faturamento','Comissão, bônus e suas vendas'],
+      ['','info',ICON.info,'Informações do evento','Data, local e detalhes'],
+      ['','divulgar',ICON.share,'Divulgue a festa','Baixe o flyer para os stories'],
+    ];
+  } else {
+    const vs = vendasEv(ev.id); const tot = soma(vs); const custo = Number(ev.custo)||0;
+    dash = [['Faturado',brl0(tot)],['Ingressos',ingressos(vs)],[custo?'Falta':'Custo', custo?brl0(Math.max(0,custo-tot)):'—']];
+    tiles = [
+      ['main','faturamento',ICON.chart,'Faturamento e ranking','Totais, promoters e quanto pagar'],
+      ['','vendas',ICON.list,'Vendas e comprovantes','Todos os Pix desta festa'],
+      ['','festa',ICON.target,'Quanto falta pra festa','Custo x arrecadado'],
+      ['','info',ICON.info,'Informações do evento','Data, local e detalhes'],
+    ];
+  }
+  app.innerHTML = `<div class="wrap fade">${topo('#/ano/'+ev.ano)}
+    <div class="hero">${flyerBox(ev,'fl')}<div><div class="kicker">${ev.ano}${ev.data?' · '+dataCurta(ev.data):''}</div><div class="h1">${esc(ev.nome)}</div>${ev.local?`<p class="sub">${esc(ev.local)}</p>`:''}</div></div>
+    <div class="minidash">${dash.map(([k,v])=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+    <div class="tiles">${tiles.map(([c,s,ic,t,d])=>`<button class="tile ${c}" data-go="${base}/${s}"><span class="ic">${ic}</span><span><span class="t">${t}</span><span class="d" style="display:block">${d}</span></span></button>`).join('')}</div>
+  </div>`;
+  bindTopo();
+}
+
+/* ---------- SEÇÕES DE CADA FESTA ---------- */
+function renderSecao(ev, s){
+  const p = papel(); const base = '#/festa/'+ev.id;
+  const okP = { promoter:['venda','ganhos','info','divulgar'], socio:['faturamento','vendas','festa','info'] }[p];
+  if (!okP.includes(s)) return go(base);
+  const titulo = {venda:'Nova venda',ganhos:'Seu faturamento',info:'Informações',divulgar:'Divulgue a festa',faturamento:'Faturamento',vendas:'Vendas e comprovantes',festa:'Quanto falta'}[s];
+  let body = '';
+  if (s==='venda') body = formVenda();
+  if (s==='ganhos') body = secGanhos(ev);
+  if (s==='info') body = secInfo(ev, p);
+  if (s==='divulgar') body = secDivulgar(ev);
+  if (s==='faturamento') body = secFaturamento(ev);
+  if (s==='vendas') body = secVendas(ev);
+  if (s==='festa') body = secFesta(ev);
+  app.innerHTML = `<div class="wrap fade">${topo(base)}
+    <div class="kicker">${esc(ev.nome)}</div><div class="h1" style="margin-bottom:20px">${titulo}</div>
+    ${body}</div>`;
+  bindTopo();
+  $$('[data-comp]').forEach(b=>b.onclick=()=>verComprovante(b.dataset.comp));
+  if (s==='venda') bindVenda(ev);
+  if (s==='info' && p==='socio') bindInfo(ev);
+  if (s==='divulgar') bindDivulgar(ev);
+  if (s==='vendas') bindVendas(ev);
+  if (s==='festa') bindFesta(ev);
+  if (s==='faturamento') bindRegras();
+}
+
+function formVenda(){ return `
+  <form id="fv">
+    <label style="margin-top:0">Comprovante da venda</label>
+    <div class="drop" id="drop"><div id="dropTxt"><b>Toque para anexar</b><br><span style="font-size:13px">foto ou print do Pix (imagem ou PDF)</span></div></div>
+    <input type="file" id="file" accept="image/*,application/pdf" hidden>
+    <label>Email do comprador</label><input name="email" type="email" required placeholder="comprador@email.com">
+    <label>Quantidade de ingressos</label><input name="qtd" type="number" inputmode="numeric" min="1" max="500" step="1" value="1" required>
+    <label>Escola ou faculdade <span style="opacity:.7">(opcional)</span></label><input name="inst" placeholder="Ex.: Mackenzie">
+    <label>Valor da venda</label><input name="valor" required inputmode="decimal" placeholder="R$ 0,00">
+    <button class="btn" style="margin-top:24px" id="bEnv">Registrar venda</button>
+  </form>`; }
+function bindVenda(ev){
   const drop=$('#drop'), file=$('#file');
   drop.onclick = ()=>file.click();
   file.onchange = ()=>{
@@ -323,82 +535,108 @@ function bindNovaVenda(){
     const path = `${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
     const up = await sb.storage.from('comprovantes').upload(path, f, { contentType: f.type || undefined });
     if (up.error){ b.disabled=false; b.textContent='Registrar venda'; return toast('Falha no envio do comprovante (use imagem ou PDF)','bad'); }
-    const ins = await sb.from('vendas').insert({ email_comprador:fd.email.trim(), instituicao:(fd.inst||'').trim()||null, quantidade:qtd, valor, comprovante_path:path });
+    const ins = await sb.from('vendas').insert({ evento_id:ev.id, email_comprador:fd.email.trim(), instituicao:(fd.inst||'').trim()||null, quantidade:qtd, valor, comprovante_path:path });
     b.disabled=false; b.textContent='Registrar venda';
-    if (ins.error) return toast('Erro ao registrar a venda','bad');
+    if (ins.error){ await sb.storage.from('comprovantes').remove([path]); return toast('Erro ao registrar a venda','bad'); }
     toast('Venda registrada! 🎉');
-    await loadVendas(); S.tab='painel'; render();
+    await loadVendas(); go('#/festa/'+ev.id+'/ganhos');
   };
 }
-
-/* ---------- REGRAS DE GANHO ---------- */
-const qtdOf = v => Math.max(1, parseInt(v.quantidade,10)||1);
-const metaVenda = v => [qtdOf(v)+(qtdOf(v)===1?' ingresso':' ingressos'), v.instituicao?esc(v.instituicao):null, dt(v.created_at)].filter(Boolean).join(' · ');
-const fmtPct = n => String(Number(n)||0).replace('.',',') + '%';
-function calcGanhos(qtd, total){
-  const pc = Number(S.config.comissao_percentual)||0;
+function secGanhos(ev){
+  const G = ganhosPromoterEv(ev.id);
   const cada = Number(S.config.bonus_a_cada)||0;
-  const bv = Number(S.config.bonus_valor)||0;
-  const comissao = total * pc / 100;
-  const metas = cada ? Math.floor(qtd / cada) : 0;
-  const bonus = metas * bv;
-  const noCiclo = cada ? qtd % cada : 0;
-  return { comissao, bonus, ganho: comissao + bonus, metas, noCiclo, faltam: cada ? cada - noCiclo : 0 };
+  const pctMeta = cada ? (G.noCiclo/cada*100) : 0;
+  return `
+  <div class="grid">
+    <div class="card stat big"><div class="k">Você já ganhou nesta festa</div><div class="v">${brl(G.ganho)}</div>
+      <div style="font-size:13px;color:#555;margin-top:6px">${brl(G.comissao)} de comissão (${fmtPct(S.config.comissao_percentual)}) + ${brl(G.bonus)} em bônus</div></div>
+    <div class="card stat"><div class="k">Total vendido</div><div class="v">${brl(G.total)}</div></div>
+    <div class="card stat"><div class="k">Ingressos</div><div class="v">${G.qtd}</div></div>
+  </div>
+  ${cada ? `<div class="card sec">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <b style="font-size:16px">Próxima meta</b><span class="pill">${G.metas} ${G.metas===1?'meta batida':'metas batidas'}</span></div>
+    <div class="prog"><div style="width:${pctMeta}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px" class="muted"><span>${G.noCiclo} de ${cada} ingressos</span><span>+${brl(S.config.bonus_valor)}</span></div>
+    <p style="margin-top:14px;font-weight:800;font-size:17px">Faltam ${G.faltam} ${G.faltam===1?'ingresso':'ingressos'} para ganhar mais ${brl(S.config.bonus_valor)}</p>
+  </div>` : ''}
+  <div class="sec"><div class="sec-t">Suas vendas</div>
+    <div class="card list">${G.l.length? G.l.map(v=>`
+      <div class="row"><div style="min-width:0"><div class="who">${esc(v.email_comprador)}</div>
+        <div class="meta">${metaVenda(v)}</div>
+        <div class="acts"><button class="btn ghost" data-comp="${esc(v.comprovante_path)}">Ver comprovante</button></div></div>
+        <div class="val">${brl(v.valor)}</div></div>`).join('') : '<div class="empty">Nenhuma venda nesta festa ainda. Bora vender!</div>'}
+    </div></div>`;
 }
-
-/* ---------- SÓCIOS ---------- */
-let filtro = { promoter:'', q:'' };
-function totais(){
-  const total = S.vendas.reduce((a,v)=>a+Number(v.valor),0);
-  const hoje = new Date().toDateString();
-  const totalHoje = S.vendas.filter(v=>new Date(v.created_at).toDateString()===hoje).reduce((a,v)=>a+Number(v.valor),0);
-  const por = {};
-  S.vendas.forEach(v=>{ const k=v.promoter_id; por[k] ??= {nome:v.profiles?.nome||v.profiles?.email||'—', qtd:0, total:0}; por[k].qtd+=qtdOf(v); por[k].total+=Number(v.valor); });
-  const ranking = Object.entries(por).map(([id,o])=>({id,...o})).sort((a,b)=>b.total-a.total);
-  const ingressos = S.vendas.reduce((a,v)=>a+qtdOf(v),0);
-  return { total, totalHoje, ranking, ingressos };
-}
-function renderSocio(){
-  if (!['resumo','vendas','festa','planilha'].includes(S.tab)) S.tab='resumo';
-  const T = totais(); const pc = Number(S.config.comissao_percentual);
-  let title='', body='';
-  if (S.tab==='resumo'){
-    title='Visão geral';
-    body = `
-    <div class="grid g4">
-      <div class="card stat hero"><div class="k">Faturamento total Pix</div><div class="v">${brl(T.total)}</div></div>
-      <div class="card stat"><div class="k">Hoje</div><div class="v">${brl(T.totalHoje)}</div></div>
-      <div class="card stat"><div class="k">Ingressos</div><div class="v">${T.ingressos}</div></div>
-      <div class="card stat"><div class="k">Ticket médio</div><div class="v">${brl(T.ingressos?T.total/T.ingressos:0)}</div></div>
-      <div class="card stat"><div class="k">A pagar promoters</div><div class="v">${brl(T.ranking.reduce((a,r)=>a+calcGanhos(r.qtd,r.total).ganho,0))}</div></div>
+function secInfo(ev, p){
+  const view = `<div class="card">
+      ${ev.flyer_url?`<img class="flyer-big" src="${esc(ev.flyer_url)}" alt="Flyer" style="margin-bottom:16px">`:''}
+      <div class="kv"><div class="k">Data</div><div class="v">${ev.data?dataEv(ev.data):'A definir'}</div></div>
+      <div class="kv"><div class="k">Local</div><div class="v">${esc(ev.local)||'A definir'}</div></div>
     </div>
-    <div class="sec"><h2>Ranking de promoters</h2>
-      <div class="card" style="overflow-x:auto">${T.ranking.length?`
-        <table><thead><tr><th>#</th><th>Promoter</th><th class="r">Ingressos</th><th class="r">Vendido</th><th class="r">Comissão</th><th class="r">Bônus</th><th class="r">A pagar</th></tr></thead><tbody>
-        ${T.ranking.map((r,i)=>{ const g=calcGanhos(r.qtd,r.total); return `<tr><td>${i+1}</td><td>${esc(r.nome)}</td><td class="r">${r.qtd}</td><td class="r">${brl(r.total)}</td><td class="r">${brl(g.comissao)}</td><td class="r">${brl(g.bonus)}</td><td class="r"><b>${brl(g.ganho)}</b></td></tr>`; }).join('')}
-        </tbody></table>`:'<div class="empty">Nenhuma venda registrada ainda.</div>'}
-      </div></div>
-    <div class="card sec"><h2 style="margin-bottom:4px">Regras de ganho dos promoters</h2>
-      <p class="muted" style="font-size:13px">Comissão sobre o valor vendido + bônus fixo a cada X ingressos. O bônus conta a quantidade de ingressos informada em cada venda.</p>
-      <label>Comissão (%)</label><input id="pc" inputmode="decimal" value="${String(pc).replace('.',',')}">
-      <div class="grid" style="margin-top:0">
-        <div><label>Bônus (R$)</label><input id="bv" inputmode="decimal" value="${String(Number(S.config.bonus_valor)||0).replace('.',',')}"></div>
-        <div><label>A cada (ingressos)</label><input id="bc" inputmode="numeric" value="${Number(S.config.bonus_a_cada)||0}"></div>
-      </div>
-      <button class="btn small" id="spc" style="margin-top:14px">Salvar regras</button>
-    </div>`;
-  }
-  if (S.tab==='vendas'){
-    title='Vendas e comprovantes';
-    const proms = T.ranking;
-    let lista = S.vendas.filter(v=>(!filtro.promoter||v.promoter_id===filtro.promoter) && (!filtro.q || (v.email_comprador+' '+(v.instituicao||'')).toLowerCase().includes(filtro.q.toLowerCase())));
-    const soma = lista.reduce((a,v)=>a+Number(v.valor),0);
-    body = `
-    <div class="filters">
-      <select id="fp"><option value="">Todos os promoters</option>${proms.map(p=>`<option value="${p.id}" ${filtro.promoter===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}</select>
+    ${ev.info?`<div class="card sec"><div class="info">${esc(ev.info)}</div></div>`:'<div class="card sec empty">Mais detalhes em breve.</div>'}`;
+  if (p!=='socio') return view;
+  return view + `<div class="card sec"><b style="font-size:16px">Editar informações</b>
+    <div class="grid" style="margin-top:0"><div><label>Data</label><input id="iData" type="date" value="${ev.data||''}"></div><div><label>Local</label><input id="iLocal" value="${esc(ev.local)}"></div></div>
+    <label>Detalhes (horário, atrações, lotes, regras...)</label><textarea id="iInfo">${esc(ev.info)}</textarea>
+    <button class="btn small" id="iSalvar" style="margin-top:14px">Salvar</button></div>`;
+}
+function bindInfo(ev){
+  $('#iSalvar').onclick = async ()=>{
+    const patch = { data:$('#iData').value||null, local:$('#iLocal').value.trim()||null, info:$('#iInfo').value.trim()||null };
+    const {error} = await sb.from('eventos').update(patch).eq('id',ev.id);
+    if (error) return toast('Erro ao salvar','bad');
+    Object.assign(ev, patch); toast('Salvo!'); render();
+  };
+}
+function secDivulgar(ev){
+  if (!ev.flyer_url) return `<div class="card empty">O flyer desta festa ainda não foi cadastrado.</div>`;
+  return `<img class="flyer-big" src="${esc(ev.flyer_url)}" alt="Flyer ${esc(ev.nome)}">
+    <button class="btn" id="dShare" style="margin-top:16px">Compartilhar flyer</button>
+    <a class="btn ghost" href="${esc(ev.flyer_url)}" download style="display:block;text-align:center;text-decoration:none;width:100%;margin-top:10px;padding:14px">Baixar imagem</a>`;
+}
+function bindDivulgar(ev){
+  const b=$('#dShare'); if (!b) return;
+  b.onclick = async ()=>{
+    try{
+      const blob = await (await fetch(ev.flyer_url)).blob();
+      const file = new File([blob], 'flyer-ltb.'+(blob.type.split('/')[1]||'jpg'), {type:blob.type});
+      if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:ev.nome});
+      else window.open(ev.flyer_url,'_blank');
+    }catch(e){ if (e.name!=='AbortError') window.open(ev.flyer_url,'_blank'); }
+  };
+}
+function secFaturamento(ev){
+  const vs = vendasEv(ev.id); const R = rankingEv(ev.id); const tot = soma(vs); const nI = ingressos(vs);
+  const hoje = new Date().toDateString();
+  const pc = Number(S.config.comissao_percentual)||0;
+  return `<div style="margin:-12px 0 14px"><span class="live">ao vivo</span></div>
+  <div class="grid g4">
+    <div class="card stat big"><div class="k">Faturamento Pix</div><div class="v">${brl(tot)}</div></div>
+    <div class="card stat"><div class="k">Hoje</div><div class="v">${brl0(soma(vs.filter(v=>new Date(v.created_at).toDateString()===hoje)))}</div></div>
+    <div class="card stat"><div class="k">Ingressos</div><div class="v">${nI}</div></div>
+    <div class="card stat"><div class="k">Ticket médio</div><div class="v">${brl0(nI?tot/nI:0)}</div></div>
+    <div class="card stat"><div class="k">A pagar promoters</div><div class="v">${brl0(R.reduce((a,r)=>a+r.g.ganho,0))}</div></div>
+  </div>
+  <div class="sec"><div class="sec-t">Ranking de promoters</div>
+    <div class="card" style="overflow-x:auto">${R.length?`
+      <table><thead><tr><th>#</th><th>Promoter</th><th class="r">Ingr.</th><th class="r">Vendido</th><th class="r">Comissão</th><th class="r">Bônus</th><th class="r">A pagar</th></tr></thead><tbody>
+      ${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nome)}</td><td class="r">${r.qtd}</td><td class="r">${brl(r.total)}</td><td class="r">${brl(r.g.comissao)}</td><td class="r">${brl(r.g.bonus)}</td><td class="r"><b>${brl(r.g.ganho)}</b></td></tr>`).join('')}
+      </tbody></table>`:'<div class="empty">Nenhuma venda nesta festa ainda.</div>'}
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:8px">Regra atual: ${fmtPct(pc)} de comissão + ${brl(S.config.bonus_valor)} a cada ${Number(S.config.bonus_a_cada)||0} ingressos (contados por festa). Ajuste em Promoters e acessos.</p>
+  </div>`;
+}
+function bindRegras(){}
+let filtro = { promoter:'', q:'' };
+function secVendas(ev){
+  const R = rankingEv(ev.id);
+  const lista = vendasEv(ev.id).filter(v=>(!filtro.promoter||v.promoter_id===filtro.promoter) && (!filtro.q || (v.email_comprador+' '+(v.instituicao||'')).toLowerCase().includes(filtro.q.toLowerCase())));
+  return `<div class="filters">
+      <select id="fp"><option value="">Todos os promoters</option>${R.map(p=>`<option value="${p.id}" ${filtro.promoter===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}</select>
       <input id="fq" placeholder="Buscar email ou escola" value="${esc(filtro.q)}">
     </div>
-    <p class="muted" style="font-size:13px;margin:6px 0 12px">${lista.length} vendas · ${lista.reduce((a,v)=>a+qtdOf(v),0)} ingressos · ${brl(soma)}</p>
+    <p class="muted" style="font-size:13px;margin:6px 0 12px">${lista.length} vendas · ${ingressos(lista)} ingressos · ${brl(soma(lista))}</p>
     <div class="card list">${lista.length? lista.map(v=>`
       <div class="row"><div style="min-width:0"><div class="who">${esc(v.email_comprador)}</div>
         <div class="meta"><span class="pill">${esc(v.profiles?.nome||v.profiles?.email||'—')}</span> ${metaVenda(v)}</div>
@@ -406,58 +644,105 @@ function renderSocio(){
         <button class="btn ghost danger" data-del="${v.id}" data-path="${esc(v.comprovante_path)}">Excluir</button></div></div>
         <div class="val">${brl(v.valor)}</div></div>`).join('') : '<div class="empty">Nenhuma venda encontrada.</div>'}
     </div>`;
-  }
-  if (S.tab==='festa'){
-    title='Quanto falta para pagar a festa';
-    const custo = Number(S.config.custo_festa);
-    const p = custo>0 ? Math.min(100, T.total/custo*100) : 0;
-    const falta = Math.max(0, custo - T.total);
-    body = `
-    <div class="card">
-      <div class="pct">${p.toFixed(1).replace('.',',')}%</div>
-      <div class="bar"><div style="width:${p}%"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:14px" class="muted"><span>${brl(T.total)} arrecadado</span><span>meta ${brl(custo)}</span></div>
-      <div class="sec" style="margin-top:20px"><div class="muted" style="font-size:13px">${falta>0?'Ainda falta':'Festa paga! 🎉'}</div><div style="font-size:30px;font-weight:800">${falta>0?brl(falta):''}</div></div>
-    </div>
-    <div class="card sec"><h2 style="margin-bottom:4px">Custo total da festa</h2>
-      <p class="muted" style="font-size:13px">Por enquanto você digita aqui. Depois esse valor virá automaticamente da planilha.</p>
-      <div class="inline" style="margin-top:12px"><input id="cf" inputmode="decimal" value="${custo||''}" placeholder="R$ 0,00"><button class="btn small" id="scf">Salvar</button></div>
-    </div>`;
-  }
-  if (S.tab==='planilha'){
-    title='Planilha';
-    body = `<div class="card"><div class="empty" style="padding:40px 0"><div style="font-size:36px">📋</div><p style="margin-top:10px;font-weight:600;color:var(--text)">Em construção</p><p style="font-size:14px;margin-top:6px">Vamos montar a planilha juntos no próximo passo.</p></div></div>`;
-  }
-  app.innerHTML = `<div class="wrap wide">${header(title, `<span class="live">ao vivo</span> · ${esc(S.profile.nome||'Sócio')}`)}${body}</div>`
-    + tabsBar([['resumo','Resumo','chart'],['vendas','Vendas','list'],['festa','Festa','party'],['planilha','Planilha','sheet']]);
-  bindTabs(); bindSair();
-  document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>verComprovante(b.dataset.comp));
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+}
+function bindVendas(ev){
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{
     if (!confirm('Excluir esta venda e o comprovante? Não dá para desfazer.')) return;
     const {error} = await sb.from('vendas').delete().eq('id',b.dataset.del);
     if (error) return toast('Erro ao excluir','bad');
     await sb.storage.from('comprovantes').remove([b.dataset.path]);
     toast('Venda excluída'); await loadVendas(); render();
   });
-  if ($('#fp')){ $('#fp').onchange=e=>{filtro.promoter=e.target.value;render();}; $('#fq').oninput=e=>{filtro.q=e.target.value; clearTimeout(window._fq); window._fq=setTimeout(()=>{render(); const i=$('#fq'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);},300);}; }
-  if ($('#spc')) $('#spc').onclick=()=>salvarConfig({comissao_percentual:parseValor($('#pc').value)||0, bonus_valor:parseValor($('#bv').value)||0, bonus_a_cada:Math.max(0,parseInt($('#bc').value)||0)});
-  if ($('#scf')) $('#scf').onclick=()=>salvarConfig({custo_festa:parseValor($('#cf').value)||0});
+  $('#fp').onchange=e=>{filtro.promoter=e.target.value;render();};
+  $('#fq').oninput=e=>{filtro.q=e.target.value; clearTimeout(window._fq); window._fq=setTimeout(()=>{render(); const i=$('#fq'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);},300);};
 }
-async function salvarConfig(patch){
-  const {error} = await sb.from('config').update({...patch, updated_at:new Date().toISOString()}).eq('id',1);
-  if (error) return toast('Erro ao salvar','bad');
-  Object.assign(S.config, patch); toast('Salvo!'); render();
+function secFesta(ev){
+  const tot = soma(vendasEv(ev.id)); const custo = Number(ev.custo)||0;
+  const p = custo>0 ? Math.min(100, tot/custo*100) : 0; const falta = Math.max(0, custo - tot);
+  return `<div class="card">
+      <div class="pct">${p.toFixed(1).replace('.',',')}%</div>
+      <div class="prog"><div style="width:${p}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px" class="muted"><span>${brl(tot)} arrecadado</span><span>meta ${brl(custo)}</span></div>
+      <div style="margin-top:20px"><div class="muted" style="font-size:13px">${!custo?'Cadastre o custo abaixo':falta>0?'Ainda falta':'Festa paga! 🎉'}</div><div style="font-size:30px;font-weight:900">${custo&&falta>0?brl(falta):''}</div></div>
+    </div>
+    <div class="card sec"><b style="font-size:16px">Custo total da festa</b>
+      <div class="inline" style="margin-top:12px"><input id="cf" inputmode="decimal" value="${custo?String(custo).replace('.',','):''}" placeholder="R$ 0,00"><button class="btn small" id="scf">Salvar</button></div>
+    </div>`;
+}
+function bindFesta(ev){
+  $('#scf').onclick = async ()=>{
+    const v = parseValor($('#cf').value)||0;
+    const {error} = await sb.from('eventos').update({custo:v}).eq('id',ev.id);
+    if (error) return toast('Erro ao salvar','bad');
+    ev.custo = v; toast('Salvo!'); render();
+  };
 }
 
-/* ---------- BOOT ---------- */
+/* ---------- SÓCIO: PROMOTERS E ACESSOS ---------- */
+function renderAcessos(){
+  if (S.autorizados===null){ loadAutorizados().then(render); app.innerHTML=`<div class="wrap">${topo('#/')}<div class="empty">Carregando...</div></div>`; return bindTopo(); }
+  const c = S.config;
+  const lista = S.autorizados;
+  const rot = r => r==='admin'?'Admin':r==='socio'?'Sócio':'Promoter';
+  app.innerHTML = `<div class="wrap fade">${topo('#/')}
+    <div class="kicker">Gestão</div><div class="h1" style="margin-bottom:20px">Promoters e acessos</div>
+    <div class="card"><b style="font-size:16px">Liberar novo email</b>
+      <p class="muted" style="font-size:13px;margin-top:4px">A pessoa cria a conta na tela inicial, com este mesmo email.</p>
+      <label>Email</label><input id="aEmail" type="email" placeholder="nome@email.com">
+      <label>Tipo de acesso</label><select id="aRole"><option value="promoter">Promoter</option><option value="socio">Sócio</option></select>
+      <button class="btn small" id="aAdd" style="margin-top:14px">Liberar acesso</button>
+    </div>
+    <div class="sec"><div class="sec-t">Emails liberados (${lista.length})</div>
+      <div class="card list">${lista.length?lista.map(a=>`<div class="row"><div style="min-width:0"><div class="who">${esc(a.email)}</div><div class="meta">${rot(a.role)}</div></div>
+        ${a.role!=='admin'?`<button class="btn ghost danger" data-rm="${esc(a.email)}">Remover</button>`:''}</div>`).join(''):'<div class="empty">Nenhum email liberado.</div>'}</div>
+    </div>
+    <div class="card sec"><b style="font-size:16px">Regras de ganho dos promoters</b>
+      <p class="muted" style="font-size:13px;margin-top:4px">Comissão sobre o valor vendido + bônus a cada X ingressos, contados em cada festa.</p>
+      <label>Comissão (%)</label><input id="pc" inputmode="decimal" value="${String(Number(c.comissao_percentual)||0).replace('.',',')}">
+      <div class="grid" style="margin-top:0">
+        <div><label>Bônus (R$)</label><input id="bv" inputmode="decimal" value="${String(Number(c.bonus_valor)||0).replace('.',',')}"></div>
+        <div><label>A cada (ingressos)</label><input id="bc" inputmode="numeric" value="${Number(c.bonus_a_cada)||0}"></div>
+      </div>
+      <button class="btn small" id="spc" style="margin-top:14px">Salvar regras</button>
+    </div></div>`;
+  bindTopo();
+  $('#aAdd').onclick = async ()=>{
+    const email = $('#aEmail').value.trim().toLowerCase(); const role = $('#aRole').value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Email inválido','bad');
+    const {error} = await sb.from('autorizados').insert({email, role});
+    if (error) return toast(/duplicate/i.test(error.message)?'Esse email já está liberado':'Erro ao liberar','bad');
+    toast('Acesso liberado!'); await loadAutorizados(); render();
+  };
+  $$('[data-rm]').forEach(b=>b.onclick=async()=>{
+    if (!confirm('Remover o acesso de '+b.dataset.rm+'? A pessoa não consegue mais entrar.')) return;
+    const {error} = await sb.from('autorizados').delete().eq('email',b.dataset.rm);
+    if (error) return toast('Erro ao remover','bad');
+    toast('Acesso removido'); await loadAutorizados(); render();
+  });
+  $('#spc').onclick = async ()=>{
+    const patch = {comissao_percentual:parseValor($('#pc').value)||0, bonus_valor:parseValor($('#bv').value)||0, bonus_a_cada:Math.max(0,parseInt($('#bc').value)||0), updated_at:new Date().toISOString()};
+    const {error} = await sb.from('config').update(patch).eq('id',1);
+    if (error) return toast('Erro ao salvar','bad');
+    Object.assign(S.config, patch); toast('Regras salvas!'); render();
+  };
+}
+
+/* ---------- INÍCIO ---------- */
 async function start(session){
-  if (!session){ S.user=null; S.profile=null; if (S.channel){ sb.removeChannel(S.channel); S.channel=null; } return renderAuth(); }
-  if (S.user?.id === session.user.id && S.profile) return;
+  if (!session){
+    S.user=null; S.profile=null; S.ready=false; S.autorizados=null;
+    if (S.channel){ sb.removeChannel(S.channel); S.channel=null; }
+    if (route()[0] && !['entrar','cadastro'].includes(route()[0])) history.replaceState(null,'','#/');
+    return render();
+  }
+  if (S.user?.id === session.user.id && S.ready) return;
   S.user = session.user;
-  app.innerHTML = '<div class="empty" style="padding-top:40vh">Carregando...</div>';
+  app.innerHTML = `<div class="welcome"><img class="logo" src="${LOGO}" alt="Live The Backstage" style="opacity:.6"></div>`;
   await loadAll();
-  if (!S.profile){ toast('Perfil não encontrado','bad'); return; }
-  S.tab = null; subscribe(); render();
+  if (!S.profile){ toast('Perfil não encontrado','bad'); S.ready=false; return; }
+  S.ready = true;
+  if (['entrar','cadastro'].includes(route()[0])) history.replaceState(null,'','#/');
+  subscribe(); render();
 }
 sb.auth.onAuthStateChange((_e, session)=>{ setTimeout(()=>start(session),0); });
 </script>
